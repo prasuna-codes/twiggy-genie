@@ -1,0 +1,42 @@
+services:
+  - type: web
+    name: twiggy-commerce-api
+    runtime: docker
+    rootDir: backend
+    plan: starter
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_PATH
+        value: /var/data/twiggy.db
+    disk:
+      name: twiggy-data
+      mountPath: /var/data
+      sizeGB: 1
+  - type: web
+    name: twiggy-mcp
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: python mcp_server.py
+    plan: starter
+    envVars:
+      - key: COMMERCE_API_URL
+        fromService:
+          type: web
+          name: twiggy-commerce-api
+          property: host
+      - key: PORT
+        value: 10000
+  - type: web
+    name: twiggy-genie-frontend
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        fromService:
+          type: web
+          name: twiggy-commerce-api
+          property: host

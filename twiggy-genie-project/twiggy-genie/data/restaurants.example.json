@@ -1,0 +1,6 @@
+[
+  {"name":"Sample Veg Kitchen","city":"Bengaluru","is_open":true,"avg_eta":25,"rating":4.5,"items":[
+    {"name":"Spicy Paneer Wrap","description":"Grilled paneer with spicy sauce","price":189,"is_veg":true,"spice_level":3,"allergens":["dairy","gluten"],"tags":["spicy"]},
+    {"name":"Mushroom Pepper Fry","description":"Peppery mushroom starter","price":175,"is_veg":true,"spice_level":2,"allergens":[],"tags":["spicy"]}
+  ]}
+]
